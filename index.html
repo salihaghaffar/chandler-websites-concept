@@ -2116,7 +2116,8 @@ document.addEventListener('click', e => {
   const ft = t.closest('.filter-toggle'); if (ft){ const f = document.getElementById(ft.getAttribute('aria-controls')); const o = !f.classList.contains('open'); f.classList.toggle('open', o); ft.setAttribute('aria-expanded', String(o)); }
   const c = t.closest('[data-close]'); if (c) c.closest('dialog').close();
   if (t.closest('#intake-open,[data-intake]')) $('#intake-dlg').showModal();
-  if (t.closest('[data-print]')) window.print();
+  if (t.closest('[data-print]')){ try { window.print(); } catch(_){} toast('The live site opens the print dialog here, with a print layout that saves cleanly as PDF. Some preview viewers block printing.'); }
+  if (t.closest('a[download]')) setTimeout(() => toast('The CSV downloads on the live site. If nothing downloaded, this preview viewer blocks downloads.'), 50);
 });
 document.addEventListener('submit', e => {
   const f = e.target.closest('form[data-search]'); if (!f) return;
